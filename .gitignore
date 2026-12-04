@@ -1,0 +1,27 @@
+node_modules/
+dist/
+publish/
+coverage/
+
+# draw.io imported by spike/v01/tools/import-drawio.sh (large, rebuilt by the script)
+spike/*/plugin/drawio/
+spike/*/vendor-download/
+# Evidence of manual tests (logs, screenshots, exported files) stays on the owner's PC.
+evidence/
+# Test output
+spike/*/test-output/
+test-results/
+playwright-report/
+
+# Local files that must not be published (secrets, logs, editor and OS files)
+.env
+.env.*
+npm-debug.log*
+*.tgz
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+.claude/settings.local.json

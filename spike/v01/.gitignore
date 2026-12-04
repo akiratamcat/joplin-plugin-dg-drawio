@@ -1,0 +1,5 @@
+# draw.io is imported by tools/import-drawio.sh (large, not committed)
+/vendor-download/
+/plugin/drawio/
+# Output of tools/precheck.cjs
+/test-output/

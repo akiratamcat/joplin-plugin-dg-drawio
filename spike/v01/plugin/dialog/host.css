@@ -1,0 +1,47 @@
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#joplin-plugin-content, #spike-root {
+	width: 100%;
+	height: 100%;
+}
+
+/* The dialog webview is sized by Joplin. Use the whole viewport. */
+#spike-root {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	min-width: 600px;
+	min-height: 400px;
+}
+
+#spike-frame {
+	flex: 1 1 auto;
+	border: none;
+	width: 100%;
+}
+
+#spike-log {
+	flex: 0 0 auto;
+	max-height: 7em;
+	overflow: auto;
+	margin: 0;
+	padding: 4px 8px;
+	font: 11px/1.4 monospace;
+	background: #222;
+	color: #ddd;
+	white-space: pre-wrap;
+}
+
+#spike-log .ng {
+	color: #ff8080;
+}
+
+#spike-log .ok {
+	color: #80ff80;
+}

@@ -1,0 +1,11 @@
+/* Loaded into Joplin's main window (joplin.window.loadChromeCssFile).
+ * Makes the spike dialog fill the window while the editor is shown.
+ * Not applied while Joplin's dialog buttons are visible, so that they stay
+ * reachable. Based on the idea of Freehand Drawing (MIT). */
+.user-webview-dialog:not(:has(* > button)) iframe[id*='spikeDrawioV01Dialog'] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+}
