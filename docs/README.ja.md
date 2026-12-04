@@ -1,6 +1,6 @@
 # Joplin plugin dg-drawio（GUI で作図するプラグイン）の資料
 
-- 状態: 要件の整理と描画エンジンの選定を完了。**描画エンジンは draw.io に決定**（2026-12-04、オーナー）。V-01（Joplin のダイアログの中で同梱の draw.io が動くか）は**合格**（2026-12-04、[V-01.ja.md](./verification/V-01.ja.md)）。V-02（外部と通信しないか）も**合格**（2026-12-04、実際の外部通信 0 件。[V-02.ja.md](./verification/V-02.ja.md)）。次は V-03
+- 状態: 要件の整理と描画エンジンの選定を完了。**描画エンジンは draw.io に決定**（2026-12-04、オーナー）。V-01（Joplin のダイアログの中で同梱の draw.io が動くか）は**合格**（2026-12-04、[V-01.ja.md](./verification/V-01.ja.md)）。V-02（外部と通信しないか）も**合格**（2026-12-04、実際の外部通信 0 件。[V-02.ja.md](./verification/V-02.ja.md)）。V-03（ノートのコードブロックの SVG の表示）は準備済みで、Joplin での手動確認待ち（[V-03.ja.md](./verification/V-03.ja.md)）
 - 最終更新日: 2026-12-04
 - 関連リンク:
   - 関連する案件: joplin-plugin-diagram-chart（コードブロックを図として表示するプラグイン。Joplin のビューアの制約やエクスポート対応の知見を共有する）。資料は joplin-work リポジトリ（ローカル）の `joplin-plugin-diagram-chart` ブランチにある
@@ -23,7 +23,7 @@ joplin-plugin-dg-drawio/
 │   ├─ study/           開発前の調査と選定（要件、描画エンジンの選定）
 │   ├─ verification/    検証（V-01、V-02 …）の手順と結果。1 つの検証に 1 つの文書
 │   └─ design/          製品の設計（これから書く）
-├─ spike/               試作のコード。検証ごとにフォルダを分ける（v01 は V-01 と V-02 で使った）
+├─ spike/               試作のコード。検証ごとにフォルダを分ける（v01 は V-01 と V-02、v03 は V-03 で使う）
 ├─ evidence/            手動確認の証拠（ログ、スクリーンショット、書き出したファイル）。検証ごとにフォルダを分ける（V-01、V-02、V-02-offline）
 ├─ src/                 製品のコード（開発を始めるときに作る）
 └─ tests/               製品の試験（開発を始めるときに作る）
@@ -43,6 +43,7 @@ joplin-plugin-dg-drawio/
 | [study/02_engine-selection.ja.md](./study/02_engine-selection.ja.md) | 描画エンジンの調査と選定。類似事例（2.1 に Freehand Drawing の画面処理の調査）、6 つの候補の比較と重み付き評価、保存方式（方式 B を採用）、採用構成、要検証の事項（7 章に V-01〜V-06） |
 | [verification/V-01.ja.md](./verification/V-01.ja.md) | V-01 の試作。同梱の draw.io（v32.8.0）を Joplin のダイアログで動かすプラグイン（`spike/v01/`）、draw.io の取り込みスクリプト、事前確認（Playwright）の結果、Joplin での手動確認の手順と結果 |
 | [verification/V-02.ja.md](./verification/V-02.ja.md) | V-02（外部と通信しないこと）の確認。iframe の中の記録スクリプトと、Joplin の外からの記録（Chrome DevTools Protocol）の 2 段構え、事前確認の結果、手動確認の手順と結果、外部へ出ようとする経路（R-1〜R-7）、ネットワークを切った状態での確認 |
+| [verification/V-03.ja.md](./verification/V-03.ja.md) | V-03（ノートのコードブロックに入れた SVG の表示）の確認。Markdown-it の content script で SVG をサニタイズして書き込む方式、サニタイズの 2 つのモード（fo / nofo）、見本の図、事前確認の結果（DOMPurify の設定で見つけた 3 つの点）、Joplin での手動確認の手順 |
 
 ## 判断（現時点）
 
@@ -68,5 +69,7 @@ joplin-plugin-dg-drawio/
 - [x] V-02 の Joplin での手動確認（O-1〜O-14、2026-12-04、A のみ）。実際の外部通信は 0 件。合格。外部へ出ようとする経路が 7 つ残っている（製品で無効にする）。ネットワークを切った状態でも動くことを確認済み
 - [x] 描画エンジンを決める（2026-12-04、draw.io に決定。オーナーの判断）
 - [x] このリポジトリを作り、成果物を移す（2026-12-04）
-- [ ] V-03〜V-06（[02 の 7 章](./study/02_engine-selection.ja.md)）
+- [x] V-03 の準備（[verification/V-03.ja.md](./verification/V-03.ja.md)、`spike/v03/`、2026-12-04）。Joplin の外での事前確認は合格
+- [ ] V-03 の Joplin での手動確認（P-1〜P-10）
+- [ ] V-04〜V-06（[02 の 7 章](./study/02_engine-selection.ja.md)）
 - [ ] joplin-plugin-diagram-chart の条件書・指示文書（外部と通信しないこと、CSS で外部を読む経路などの教訓）と、本案件の要件を突き合わせる。資料は joplin-work の `joplin-plugin-diagram-chart` ブランチにある

@@ -1,0 +1,10 @@
+{
+	"manifest_version": 1,
+	"id": "io.github.akiratamcat.spike-drawio-v03",
+	"app_min_version": "3.1",
+	"version": "0.0.1",
+	"name": "spike draw.io V-03",
+	"description": "Spike: show draw.io SVG blocks in the viewer, Rich Text editor and PDF/HTML export (V-03). Not for distribution.",
+	"author": "akira tamcat",
+	"platforms": ["desktop"]
+}

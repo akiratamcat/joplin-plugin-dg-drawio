@@ -1,0 +1,19 @@
+/* Spike V-03: drawio blocks in the note viewer, Rich Text editor and exports. */
+.joplin-drawio-output {
+	overflow-x: auto;
+	margin: 0.5em 0;
+}
+.joplin-drawio-output > svg {
+	max-width: 100%;
+	height: auto;
+}
+.joplin-drawio-info {
+	font-size: 0.8em;
+	opacity: 0.7;
+	font-family: monospace;
+	white-space: pre-wrap;
+}
+.joplin-drawio-error {
+	color: #c00;
+	font-family: monospace;
+}
